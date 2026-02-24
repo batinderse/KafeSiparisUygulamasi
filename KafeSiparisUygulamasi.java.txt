@@ -1,0 +1,181 @@
+// Bu uygulama, bir kafe için sipariş ve indirim sistemi örneğidir.
+// Kodun geliştirilmesinde yapay zekâ (ChatGPT - GPT-5) desteğinden yararlanılmıştır.
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class KafeSiparisUygulamasi {
+
+    // Ürün sınıfı: sipariş detaylarını saklar
+    static class Urun {
+        String ad;
+        int adet;
+        double birimFiyat;
+        double araTutar;
+
+        Urun(String ad, int adet, double birimFiyat, double araTutar) {
+            this.ad = ad;
+            this.adet = adet;
+            this.birimFiyat = birimFiyat;
+            this.araTutar = araTutar;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+        ArrayList<Urun> sepet = new ArrayList<>();
+
+        String musteriTipi = "Bireysel";
+        String kuponKodu = "";
+        double kuponIndirimYuzde = 0;
+        double kuponIndirimTL = 0;
+
+        int secim;
+
+        System.out.println("=== KAFE SİPARİŞ SİSTEMİ ===");
+        System.out.println("(Bu sistem GPT-5 tarafından örnek amaçlı hazırlanmıştır)\n");
+
+        do {
+            System.out.println("1) Yeni Sipariş Ekle");
+            System.out.println("2) Kupon Doğrula / Uygula");
+            System.out.println("3) Müşteri Tipi Ayarla");
+            System.out.println("4) Sepeti Göster");
+            System.out.println("5) Çıkış");
+            System.out.print("Seçiminiz: ");
+            secim = input.nextInt();
+            input.nextLine(); // satır sonu temizleme
+
+            switch (secim) {
+                case 1:
+                    boolean devam = true;
+                    while (devam) {
+                        System.out.print("Ürün kodunu giriniz (örn: C-101, L-202, T-303, T-304-XL): ");
+                        String kod = input.nextLine().trim();
+
+                        String urunAdi = "";
+                        double fiyat = 0;
+
+                        if (kod.startsWith("C-101")) {
+                            urunAdi = "Cappuccino";
+                            fiyat = 85.0;
+                        } else if (kod.startsWith("L-202")) {
+                            urunAdi = "Latte";
+                            fiyat = 80.0;
+                        } else if (kod.startsWith("T-303")) {
+                            urunAdi = "Türk Kahvesi";
+                            fiyat = 60.0;
+                        } else if (kod.startsWith("T-304")) {
+                            urunAdi = "Türk Kahvesi";
+                            fiyat = 60.0;
+                            if (kod.contains("XL")) {
+                                urunAdi += " (XL)";
+                                fiyat = 75.0;
+                            }
+                        } else {
+                            System.out.println("Geçersiz ürün kodu!");
+                            continue;
+                        }
+
+                        System.out.print("Adet giriniz: ");
+                        int adet = input.nextInt();
+                        input.nextLine();
+
+                        if (adet <= 0) {
+                            System.out.println("Hatalı adet girdiniz! Tekrar deneyin.");
+                            continue;
+                        }
+
+                        // Müşteri tipi indirimi
+                        double indirimYuzde = 0;
+                        if (musteriTipi.equalsIgnoreCase("Öğrenci")) {
+                            indirimYuzde = 10;
+                        } else if (musteriTipi.equalsIgnoreCase("Kurumsal")) {
+                            indirimYuzde = 5;
+                        }
+
+                        double indirimliFiyat = fiyat - (fiyat * indirimYuzde / 100);
+
+                        // Kupon indirimi uygula
+                        if (kuponIndirimYuzde > 0) {
+                            indirimliFiyat -= (indirimliFiyat * kuponIndirimYuzde / 100);
+                        } else if (kuponIndirimTL > 0) {
+                            indirimliFiyat -= kuponIndirimTL;
+                            if (indirimliFiyat < 0) indirimliFiyat = 0;
+                        }
+
+                        double araTutar = indirimliFiyat * adet;
+
+                        sepet.add(new Urun(urunAdi, adet, fiyat, araTutar));
+
+                        System.out.print("Başka ürün eklemek istiyor musunuz? (E/H): ");
+                        String cevap = input.nextLine();
+                        if (!cevap.equalsIgnoreCase("E")) {
+                            devam = false;
+                        }
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("Kupon kodunu giriniz: ");
+                    kuponKodu = input.nextLine().trim();
+                    kuponIndirimYuzde = 0;
+                    kuponIndirimTL = 0;
+
+                    if (kuponKodu.equalsIgnoreCase("INDIRIM20")) {
+                        kuponIndirimYuzde = 20;
+                        System.out.println("%20 indirim kuponu uygulandı!");
+                    } else if (kuponKodu.equalsIgnoreCase("YAZ10")) {
+                        kuponIndirimYuzde = 10;
+                        System.out.println("%10 indirim kuponu uygulandı!");
+                    } else if (kuponKodu.equalsIgnoreCase("KAHVE5")) {
+                        kuponIndirimTL = 5;
+                        System.out.println("5 TL indirim kuponu uygulandı!");
+                    } else {
+                        System.out.println("Geçersiz kupon kodu!");
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Müşteri tipi giriniz (Bireysel / Öğrenci / Kurumsal): ");
+                    musteriTipi = input.nextLine().trim();
+                    System.out.println("Müşteri tipi: " + musteriTipi);
+                    break;
+
+                case 4:
+                    System.out.println("\n=== SEPET ===");
+                    for (Urun u : sepet) {
+                        System.out.printf("%s - %d Adet - %.2f TL - Ara Tutar: %.2f TL%n",
+                                u.ad, u.adet, u.birimFiyat, u.araTutar);
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("\n=== ÇIKIŞ & RAPOR ===");
+                    double araToplam = 0;
+                    for (Urun u : sepet) {
+                        System.out.printf("%s - %d Adet - %.2f TL - Ara Tutar: %.2f TL%n",
+                                u.ad, u.adet, u.birimFiyat, u.araTutar);
+                        araToplam += u.araTutar;
+                    }
+
+                    double vergi = araToplam * 0.10;
+                    double genelToplam = araToplam + vergi;
+
+                    System.out.println("-------------------------");
+                    System.out.printf("Ara Toplam: %.2f TL%n", araToplam);
+                    System.out.printf("KDV (%%10): %.2f TL%n", vergi);
+                    System.out.printf("Genel Toplam: %.2f TL%n", genelToplam);
+                    System.out.println("\n(Bu rapor, GPT-5 yapay zekâsı yardımıyla oluşturulan örnek bir sistem çıktısıdır.)");
+                    break;
+
+                default:
+                    System.out.println("Geçersiz seçim! Lütfen 1-5 arası değer giriniz.");
+            }
+
+        } while (secim != 5);
+
+        System.out.println("\nProgram sonlandı. İyi günler dileriz!");
+        input.close();
+    }
+}
