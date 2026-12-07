@@ -1,27 +1,26 @@
-# Kafe Sipariş Uygulaması
+# Kafe Sipariş ve İndirim Uygulaması
 
-Java ile hazırlanmış, terminal üzerinden çalışan örnek bir kafe sipariş ve indirim uygulaması.
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![CLI](https://img.shields.io/badge/Interface-CLI-blue?style=flat)
+
+Java ile hazırlanmış, terminal üzerinden çalışan; müşteri türüne göre indirim, kupon doğrulama ve KDV hesaplaması yapan kafe sipariş uygulaması.
 
 ## Özellikler
 
-- Ürün koduyla sepete kahve ekleme
-- Bireysel, öğrenci ve kurumsal müşteri türlerine göre indirim
-- Yüzdelik veya sabit tutarlı kupon uygulama
-- Sepeti görüntüleme ve KDV dahil toplamı hesaplama
-
-Uygulamadaki örnek kuponlar: `INDIRIM20`, `YAZ10` ve `KAHVE5`.
+- Ürün kodu ile sepete kahve ve içecek ekleme
+- Müşteri tipine göre otomatik indirim oranları (Bireysel, Öğrenci, Kurumsal)
+- Yüzdelik veya sabit tutarlı kupon uygulama (örnek kuponlar: `INDIRIM20`, `YAZ10`, `KAHVE5`)
+- Sepet özeti görüntüleme ve KDV dahil net toplam hesaplama
 
 ## Gereksinimler
 
 - JDK (Java Development Kit)
 
-## Çalıştırma
+## Derleme ve Çalıştırma
 
-Kaynak kodu depoda `KafeSiparisUygulamasi.java.txt` adıyla bulunur. Dosyayı `KafeSiparisUygulamasi.java` olarak kopyaladıktan sonra proje klasöründe:
+Kaynak kodu depoda `KafeSiparisUygulamasi.java.txt` olarak yer alır (veya `src/KafeSiparisUygulamasi.java` üzerinden derlenebilir). Proje klasöründe:
 
 ```bash
-javac KafeSiparisUygulamasi.java
-java KafeSiparisUygulamasi
+javac -d out src/KafeSiparisUygulamasi.java
+java -cp out KafeSiparisUygulamasi
 ```
-
-Program menüsünden sipariş ekleyebilir, kupon ve müşteri türü ayarlayabilir, sepeti inceleyebilir ve çıkışta toplam raporunu görebilirsiniz.
